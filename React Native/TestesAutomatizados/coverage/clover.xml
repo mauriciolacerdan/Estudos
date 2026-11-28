@@ -1,28 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<coverage generated="1794853906136" clover="3.2.0">
-  <project timestamp="1794853906136" name="All files">
-    <metrics statements="8" coveredstatements="6" conditionals="0" coveredconditionals="0" methods="4" coveredmethods="3" elements="12" coveredelements="9" complexity="0" loc="8" ncloc="8" packages="2" files="3" classes="3"/>
+<coverage generated="1795115774755" clover="3.2.0">
+  <project timestamp="1795115774755" name="All files">
+    <metrics statements="28" coveredstatements="23" conditionals="12" coveredconditionals="12" methods="11" coveredmethods="10" elements="51" coveredelements="45" complexity="0" loc="28" ncloc="28" packages="2" files="3" classes="3"/>
     <package name="TestesAutomatizados">
-      <metrics statements="6" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="2"/>
+      <metrics statements="27" coveredstatements="22" conditionals="12" coveredconditionals="12" methods="11" coveredmethods="10"/>
       <file name="App.tsx" path="C:\Dev\Estudos\React Native\TestesAutomatizados\App.tsx">
-        <metrics statements="5" coveredstatements="4" conditionals="0" coveredconditionals="0" methods="3" coveredmethods="2"/>
-        <line num="5" count="3" type="stmt"/>
-        <line num="7" count="3" type="stmt"/>
-        <line num="12" count="0" type="stmt"/>
-        <line num="20" count="2" type="stmt"/>
+        <metrics statements="26" coveredstatements="22" conditionals="12" coveredconditionals="12" methods="11" coveredmethods="10"/>
+        <line num="19" count="29" type="stmt"/>
+        <line num="20" count="29" type="stmt"/>
+        <line num="21" count="29" type="stmt"/>
+        <line num="22" count="29" type="stmt"/>
+        <line num="23" count="29" type="stmt"/>
         <line num="28" count="1" type="stmt"/>
+        <line num="29" count="1" type="stmt"/>
+        <line num="35" count="2" type="cond" truecount="4" falsecount="0"/>
+        <line num="36" count="1" type="stmt"/>
+        <line num="41" count="29" type="stmt"/>
+        <line num="42" count="29" type="stmt"/>
+        <line num="43" count="29" type="stmt"/>
+        <line num="45" count="10" type="stmt"/>
+        <line num="46" count="10" type="stmt"/>
+        <line num="47" count="1" type="stmt"/>
+        <line num="52" count="9" type="stmt"/>
+        <line num="55" count="10" type="stmt"/>
+        <line num="58" count="0" type="stmt"/>
+        <line num="59" count="0" type="stmt"/>
+        <line num="60" count="0" type="stmt"/>
+        <line num="65" count="0" type="stmt"/>
+        <line num="69" count="29" type="stmt"/>
+        <line num="78" count="1" type="stmt"/>
+        <line num="82" count="2" type="stmt"/>
+        <line num="110" count="2" type="stmt"/>
+        <line num="133" count="1" type="stmt"/>
       </file>
       <file name="index.ts" path="C:\Dev\Estudos\React Native\TestesAutomatizados\index.ts">
         <metrics statements="1" coveredstatements="0" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
         <line num="8" count="0" type="stmt"/>
       </file>
     </package>
-    <package name="TestesAutomatizados.src">
-      <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-      <file name="Title.tsx" path="C:\Dev\Estudos\React Native\TestesAutomatizados\src\Title.tsx">
-        <metrics statements="2" coveredstatements="2" conditionals="0" coveredconditionals="0" methods="1" coveredmethods="1"/>
-        <line num="4" count="2" type="stmt"/>
-        <line num="7" count="1" type="stmt"/>
+    <package name="TestesAutomatizados.src.services">
+      <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+      <file name="api.ts" path="C:\Dev\Estudos\React Native\TestesAutomatizados\src\services\api.ts">
+        <metrics statements="1" coveredstatements="1" conditionals="0" coveredconditionals="0" methods="0" coveredmethods="0"/>
+        <line num="4" count="1" type="stmt"/>
       </file>
     </package>
   </project>

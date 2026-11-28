@@ -646,7 +646,372 @@ imprimir_invertido([1, 2, 3])
 
 
 # ============================================================
-#       F. Praticando Funções
+#       G. Lista de Exercícios de Revisão
+# ============================================================
+"""
+1.   Produto   Escalar   Básico   (Apenas   Função)  Escreva   uma   função   chamada  calcular_produto que receba uma lista de números inteiros e retorne a multiplicação  de todos os seus elementos. Se a lista estiver vazia, a função deve retornar 0.
+"""
+"""
+def calcular_produto(li):
+    if not li:
+        return 0
+    resultado = 1
+    for numero in li:
+        resultado *= numero
+    return resultado
+li = [5, 4, 5, 8, 6]
+print(calcular_produto(li))
+"""
+
+"""
+2.   Intercalação   Simples   (Função   +   Programa   Principal)  Crie   uma   função  intercalar_listas que receba duas listas de números inteiros e retorne uma terceira  lista contendo os elementos de ambas intercalados um a um. •Programa Principal:  Escreva o código que solicita ao usuário que digite 4  números para a primeira lista e 4 números para a segunda lista. Em seguida, o  programa deve chamar a função e imprimir a lista intercalada resultante.
+"""
+"""
+def interlacar_listas(li1, li2):
+    li3 = []
+    for i in range(len(li1)):
+        li3.append(li1[i])
+        li3.append(li2[i])
+    return li3
+li1 = []
+li2 = []
+for i in range(4):
+    li1.append(int(input("Digite um numero para primeira lista: ")))
+    li2.append(int(input("Digite um numero para segunda lista: ")))
+print(interlacar_listas(li1, li2))
+"""
+
+"""
+3.   Filtro   de   Positivos   Estritos   (Apenas   Função)  Desenvolva   uma   função  filtrar_positivos que receba uma lista com números variados (positivos, negativos e  zeros). A função deve varrer essa lista e retornar uma nova lista contendo apenas os  valores maiores que zero, mantendo a ordem original.
+"""
+"""
+def filtrar_positivos(li):
+    liN = []
+    for numero in li:
+        if numero > 0:
+            liN.append(numero)
+    return liN
+li = [1, -3, 0, 5, -7, 0]
+print(filtrar_positivos(li))
+"""
+
+"""
+4. Média Ponderada Manual (Função + Programa Principal) Escreva uma função  media_ponderada que receba duas listas como parâmetros (notas e pesos) e retorne  a média ponderada matemática. •Programa Principal:  Crie um laço de repetição que pergunte ao usuário  quantas avaliações ele deseja cadastrar. A partir disso, leia a nota e o peso de  cada avaliação, armazene nas respectivas listas, chame a função e exiba a média final formatada.
+"""
+"""
+def media_ponderada(notas, pesos):
+    soma_notas = 0
+    soma_pesos = 0
+
+    for i in range(len(notas)):
+        soma_notas += notas[i] * pesos[i]
+        soma_pesos += pesos[i]
+    return soma_notas / soma_pesos
+notas = []
+pesos = []
+avaliacoes = int(input("Quantas avaliações você deseja cadastrar? "))
+for i in range(avaliacoes):
+    notas.append(int(input("Digite uma nota: ")))
+    pesos.append(int(input("Digite um peso para essa nota: ")))
+print(f"Média ponderada: {media_ponderada(notas, pesos):.2f}")
+"""
+
+"""
+5.   Verificador   de   Crescimento   (Apenas   Função)  Crie   uma   função  esta_ordenada_crescente que analise uma lista de inteiros e retorne True se todos os elementos estiverem estritamente em ordem crescente, e  False  caso contrário. A  verificação deve parar (usando break ou return) no momento em que a condição for quebrada.
+"""
+"""
+def esta_ordenada_crescente(li):
+    for i in range(len(li) - 1):
+        if li[i] >= li[i + 1]:
+            return False
+    return True
+li = [1, 2, 3, 4]
+print(esta_ordenada_crescente(li))
+"""
+
+"""
+6. Identificador do Último Índice (Função + Programa Principal) Desenvolva uma função chamada buscar_ultima_ocorrencia que receba uma lista e um número alvo, retornando o índice da última vez que o alvo apareceu (ou -1 se não existir). •Programa   Principal:  Crie   um   laço  while  que permita ao usuário inserir números em uma lista até que ele digite uma palavra como "fim". Depois, peça o número alvo, chame a função e exiba uma mensagem informando a posição encontrada ou se o alvo não existe.
+"""
+"""
+def buscar_ultima_ocorrencia(li, alvo):
+    ultima_posicao = -1
+    for i in range(len(li)):
+        if li[i] == alvo:
+            ultima_posicao = i
+    return ultima_posicao
+li = []
+while True:
+    numero = input("Digite um numero para adicionar à lista ou Fim para parar: ")
+    if numero.lower() == "fim":
+        break
+    li.append(int(numero))
+alvo = int(input("Digite um numero alvo: "))
+resultado = buscar_ultima_ocorrencia(li, alvo)
+if resultado != -1:
+    print("Última ocorrência encontrada na posição {resultado}.")
+else:
+    print("Alvo não existe na lista.")
+"""
+
+"""
+7. Diferença Simétrica - XOR de Listas (Apenas Função)  Escreva uma função diferenca_simetrica que receba duas listas sem elementos repetidos internamente. A função deve retornar uma nova lista contendo apenas os elementos que estão 
+presentes em uma das listas, mas não em ambas.
+"""
+"""
+def diferenca_simetrica(li1, li2):
+    li3 = []
+    for numero in li1:
+        if numero not in li2:
+            li3.append(numero)
+    for numero in li2:
+        if numero not in li1:
+            li3.append(numero)
+    return li3
+li1 = [3, 6, 7, 8]
+li2 = [3, 6, 7, 9]
+print(diferenca_simetrica(li1, li2))
+"""
+
+"""
+8.   Rotação   Circular   -   Shift   (Função   +   Programa   Principal)  Crie   uma   função rotacionar_lista que receba uma lista e um número inteiro $k$, deslocando todos os elementos $k$ posições para a direita (os últimos voltam para o início). •Programa Principal:  Peça ao usuário para fornecer uma lista de números separados por espaço (ele pode digitar tudo na mesma linha ou usar um laço para preencher). Peça também o valor de deslocamento $k$. Chame a função e exiba a lista rotacionada na tela.
+"""
+"""
+def rotacionar_lista(lista, k):
+    k = k % len(lista)
+    return lista[-k:] + lista[:-k]
+
+numeros = input("Digite os números separados por espaço: ")
+lista = list(map(int, numeros.split()))
+k = int(input("Digite o deslocamento: "))
+resultado = rotacionar_lista(lista, k)
+print("Lista rotacionada:", resultado)
+"""
+
+"""
+9. Frequência de Elementos em Paralelo (Apenas Função) Desenvolva uma função contar_frequencias  que receba uma lista qualquer. A função deve retornar duas novas listas: a primeira contendo apenas os itens únicos (sem repetição) e a segunda contendo a quantidade de vezes que cada item apareceu, posicionada exatamente no mesmo índice correspondente da primeira lista.
+"""
+"""
+def contar_frequencias(li):
+    li2 = []
+    li3 = []
+    for numero in li:
+        if numero not in li2:
+            li2.append(numero)
+    for numero in li2:
+        li3.append(li.count(numero))
+    return li2, li3
+li = [3, 6, 7, 8, 6, 8, 9]
+itens_unicos, frequencias = contar_frequencias(li)
+print("Itens únicos:", itens_unicos)
+print("Frequências:", frequencias)
+"""
+
+"""
+10.   Soma   Cumulativa   -   Prefixo   (Apenas   Função)  Escreva   uma   função soma_cumulativa  que receba uma lista de números. A função deve retornar uma nova lista do mesmo tamanho, onde o valor em cada posição $i$ seja equivalente à soma de todos os elementos da lista original do índice 0 até o índice $i$.
+"""
+"""
+def soma_cumulativa(li):
+    nova_lista = []
+    soma = 0
+    for i in li:
+        soma = soma + i
+        nova_lista.append(soma)
+    return nova_lista
+li = [2, 4, 3, 5, 1]
+print(soma_cumulativa(li))
+"""
+
+"""
+11. Sublistas de Soma Específica (Função + Programa Principal) Crie uma função encontrar_sublistas que receba uma lista de inteiros positivos e um número alvo. A função deve iterar sobre a lista para imprimir todas as sequências contínuas de números cuja soma seja exatamente igual ao alvo. •Programa Principal: Simule um sistema de caixa registradora. O usuário deve digitar o valor de várias transações ao longo do dia, encerrando com 0. Depois, ele  digita  um valor   de  auditoria  (o  alvo). O  programa  deve  exibir   quais sequências de transações bateram com aquele valor.
+"""
+"""
+def encontrar_sublistas(li, alvo):
+    for i in range(len(li)):
+        soma = 0
+        sublista = []
+        for j in range(i, len(li)):
+            soma += li[j]
+            sublista.append(li[j])
+            if soma == alvo:
+                print(sublista)
+li = []
+while True:
+    dig = int(input("Digite o valor da transação (0 para encerrar): "))
+    if dig == 0:
+        break
+    else:
+        li.append(dig)
+alvo = int(input("Digite o valor da auditoria: "))
+encontrar_sublistas(li, alvo)
+"""
+
+"""
+12. Busca Binária Iterativa (Apenas Função) Desenvolva uma função busca_binaria que receba uma lista previamente ordenada e um valor alvo. Utilizando um laço while, implemente a lógica clássica de divisão pela metade para encontrar o alvo. Retorne o índice onde o valor foi encontrado ou -1 se ele não estiver na lista.
+"""
+"""
+def busca_binaria(li, alvo):
+    inicio = 0
+    fim = len(li) - 1
+    while inicio <= fim:
+        meio = (inicio + fim) // 2
+        if li[meio] == alvo:
+            return meio
+        elif li[meio] < alvo:
+            inicio = meio + 1
+        else:
+            fim = meio - 1
+    return -1
+li = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+alvo = int(input("Digite o número que deseja encontrar: "))
+resultado = busca_binaria(li, alvo)
+print("Índice encontrado:", resultado)
+"""
+
+"""
+13. Soma de Elementos Recursiva (Função + Programa Principal)  Escreva uma função recursiva soma_recursiva que receba uma lista de números e retorne a soma utilizando apenas chamadas a si mesma (sem for ou while).
+•Programa   Principal:  Desenvolva   um   fluxo   que   cadastre   o   salário   de   5 funcionários em uma lista, invoque a função recursiva e imprima a folha de pagamento total da empresa.
+"""
+"""
+def soma_recursiva(li):
+    if len(li) == 0:
+        return 0
+    return li[0] + soma_recursiva(li[1:])
+li = []
+contador = 0
+while contador < 5:
+    salario = float(input(f"Digite o salário do funcionário {contador + 1}: "))
+    li.append(salario)
+    contador += 1
+total = soma_recursiva(li)
+print("Salários cadastrados:", li, ". Total da folha de pagamento: R$ {total:.2f}")
+"""
+
+"""
+14.   Inversão   de   Lista   Recursiva   (Apenas   Função)  Crie   uma   função   recursiva inverter_recursivo  que receba uma lista e retorne uma nova lista com todos os elementos na ordem inversa. A lógica deve focar em desmembrar a lista atual e realocar as extremidades através do empilhamento recursivo.
+"""
+"""
+def inverter_recursivo(li):
+    if len(li) == 0:
+        return []
+    return inverter_recursivo(li[1:]) + [li[0]]
+li = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+print("Lista original:", li, "Lista invertida:", inverter_recursivo(li))
+"""
+
+"""
+15. Conversão Decimal para Binário Recursiva (Função + Programa Principal) Desenvolva uma função recursiva  decimal_para_binario  que receba um número inteiro   positivo   na   base   decimal   e   retorne   uma  string  correspondente   à   sua representação na base binária, aplicando as divisões sucessivas por 2.•Programa Principal:  Crie um menu em  loop infinito  (while True) onde o usuário digitaum número para conversão. Se ele digitar um número negativo, o programa deve exibir uma mensagem de encerramento e quebrar o laço (break).
+"""
+"""
+def decimal_para_binario(numero):
+    if numero < 2:
+        return str(numero)
+    return decimal_para_binario(numero // 2) + str(numero % 2)
+while True:
+    numero = int(input("Digite um número para converter (negativo para sair): "))
+    if numero < 0:
+        print("Encerrando o programa...")
+        break
+    resultado = decimal_para_binario(numero)
+    print("Representação binária:", resultado)
+"""
+
+"""
+16. Multiplicação Russa Recursiva (Apenas Função)  A técnica de "Multiplicação Russa" encontra o produto de dois números $A$ e $B$ dividindo $A$ pela metade (divisão inteira) e multiplicando $B$ por 2 repetidas vezes. Os valores de $B$ só entram na soma final quando o  $A$ correspondente for  ímpar. Crie a função recursiva multiplicacao_russa que aplique esse princípio.
+"""
+"""
+def multiplicacao_russa(a, b):
+    if a == 0:
+        return 0
+    if a % 2 != 0:
+        return b + multiplicacao_russa(a // 2, b * 2)
+    return multiplicacao_russa(a // 2, b * 2)
+print(multiplicacao_russa(18, 25))
+"""
+
+"""
+17. O Caminho do Robô - Grid 2D (Função + Programa Principal) Imagine um robô no canto superior esquerdo de um grid $M \times N$ (ex: posição 0,0) que precisa chegar ao canto inferior direito (M-1, N-1). Ele só pode andar para a direita ou para baixo. Crie uma função recursiva contar_caminhos que receba $M$ e $N$ e retorne a quantidade de caminhos possíveis.•Programa   Principal:  Solicite   ao   usuário   que   informe   as   dimensões   do tabuleiro (quantidade de linhas e colunas), chame a função e exiba algo como: "Para um grid 3x3, o robô tem X caminhos possíveis".
+"""
+"""
+def contar_caminhos(m, n):
+    if m == 1 or n == 1:
+        return 1
+    return contar_caminhos(m - 1, n) + contar_caminhos(m, n - 1)
+linhas = int(input("Digite a quantidade de linhas: "))
+colunas = int(input("Digite a quantidade de colunas: "))
+resultado = contar_caminhos(linhas, colunas)
+print("Para um grid {linhas}x{colunas}, o robô tem {resultado} caminhos possíveis.")
+"""
+
+"""
+18. Fusão de Listas Ordenadas (Apenas Função) Escreva uma função mesclar_listas que receba duas listas de inteiros já ordenadas crescentemente. A função deve utilizar lógica estruturada em laços de repetição (comparando os cabeçalhos das listas a cada iteração) para retornar uma terceira lista contendo todos os elementos, garantindo que o resultado final também esteja perfeitamente ordenado.
+"""
+"""
+def mesclar_listas(lista1, lista2):
+    resultado = []
+    i = 0
+    j = 0
+    while i < len(lista1) and j < len(lista2):
+        if lista1[i] < lista2[j]:
+            resultado.append(lista1[i])
+            i += 1
+        else:
+            resultado.append(lista2[j])
+            j += 1
+    while i < len(lista1):
+        resultado.append(lista1[i])
+        i += 1
+
+    while j < len(lista2):
+        resultado.append(lista2[j])
+        j += 1
+    return resultado
+lista1 = [1, 3, 5, 7]
+lista2 = [2, 4, 6, 8]
+print("Lista mesclada:", mesclar_listas(lista1, lista2))
+"""
+
+"""
+19. Achatar Listas Aninhadas (Apenas Função) Desenvolva uma função recursiva achatar_lista  que receba uma lista contendo diversos níveis de profundidade e retorne uma única lista unidimensional com todos os valores. Exemplo: [1, [2, [3, 4]], 5] se transforma em [1, 2, 3, 4, 5].Dica: Utilize o comando if type(elemento) is list: para que sua lógica consiga distinguir se o item iterado é um número comum ou uma nova sublista.
+"""
+"""
+def achatar_lista(li):
+    resultado = []
+    for elemento in li:
+        if type(elemento) is list:
+            resultado.extend(achatar_lista(elemento))
+        else:
+            resultado.append(elemento)
+    return resultado
+li = [1, [2, [3, 4]], 5]
+print("Lista original:", li)
+print("Lista achatada:", achatar_lista(li))
+"""
+
+"""
+20. Gerador de Permutações (Função + Programa Principal)  Crie uma função recursiva gerar_permutacoes que receba uma lista com $N$ elementos únicos (ex: [1, 2, 3]). A função não deve retornar nada, mas sim utilizar a recursividade para imprimir diretamente na tela todas as combinações possíveis.•Programa Principal: Peça ao usuário para digitar uma palavra de 3 ou 4 letras distintas. Converta essa palavra em uma lista de caracteres (ex: ['a', 'b', 'c']), passe para a função e veja o programa gerar todos os anagramas possíveis na tela.
+"""
+"""
+def gerar_permutacoes(li, prefixo=""):
+    if len(li) == 0:
+        print(prefixo)
+        return
+    for i in range(len(li)):
+        letra = li[i]
+        restante = li[:i] + li[i + 1 :]
+        gerar_permutacoes(restante, prefixo + letra)
+while True:
+    palavra = input("Digite uma palavra com 3 ou 4 letras distintas: ")
+    if len(palavra) in (3, 4) and len(set(palavra)) == len(palavra):
+        break
+    print("Palavra inválida. Tente novamente.")
+letras = list(palavra)
+print("\nPermutações possíveis:")
+gerar_permutacoes(letras)
+"""
+
+
+# ============================================================
+#       F. Praticando Funções(exercicios que o professor fez na aula)
 # ============================================================
 
 
@@ -700,130 +1065,4 @@ def soma_rec3(n):
 
 # Chamada da função
 print(soma_rec3(6))
-"""
-
-
-# ============================================================
-#       G. Lista de Exercícios de Revisão
-# ============================================================
-# entregue até o dia 27/11 no caderno
-"""
-1.   Produto   Escalar   Básico   (Apenas   Função)  Escreva   uma   função   chamada  calcular_produto que receba uma lista de números inteiros e retorne a multiplicação  de todos os seus elementos. Se a lista estiver vazia, a função deve retornar 0.
-"""
-"""
-def calcular_produto(li):
-    if not li:
-        return 0
-    resultado = 1
-    for numero in li:
-        resultado *= numero
-    return resultado
-li = [5, 4, 5, 8, 6]
-print(calcular_produto(li))
-"""
-
-"""
-2.   Intercalação   Simples   (Função   +   Programa   Principal)  Crie   uma   função  intercalar_listas que receba duas listas de números inteiros e retorne uma terceira  lista contendo os elementos de ambas intercalados um a um. •Programa Principal:  Escreva o código que solicita ao usuário que digite 4  números para a primeira lista e 4 números para a segunda lista. Em seguida, o  programa deve chamar a função e imprimir a lista intercalada resultante.
-"""
-"""
-def interlacar_listas(li1, li2):
-    li3 = []
-    for i in range(len(li1)):
-        li3.append(li1[i])
-        li3.append(li2[i])
-    return li3
-li1 = []
-li2 = []
-for i in range(4):
-    li1.append(int(input("Digite um numero para primeira lista: ")))
-    li2.append(int(input("Digite um numero para segunda lista: ")))
-print(interlacar_listas(li1, li2))
-"""
-
-"""
-3.   Filtro   de   Positivos   Estritos   (Apenas   Função)  Desenvolva   uma   função  filtrar_positivos que receba uma lista com números variados (positivos, negativos e  zeros). A função deve varrer essa lista e retornar uma nova lista contendo apenas os  valores maiores que zero, mantendo a ordem original.
-"""
-"""
-def filtrar_positivos(li):
-    liN = []
-    for numero in li:
-        if numero > 0:
-            liN.append(numero)
-    return liN
-li = [1, -3, 0, 5, -7, 0]
-print(filtrar_positivos(li))
-"""
-
-"""
-4. Média Ponderada Manual (Função + Programa Principal) Escreva uma função  media_ponderada que receba duas listas como parâmetros (notas e pesos) e retorne  a média ponderada matemática. •Programa Principal:  Crie um laço de repetição que pergunte ao usuário  quantas avaliações ele deseja cadastrar. A partir disso, leia a nota e o peso de  cada avaliação, armazene nas respectivas listas, chame a função e exiba a média final formatada.
-"""
-
-
-
-
-"""
-5.   Verificador   de   Crescimento   (Apenas   Função)  Crie   uma   função  esta_ordenada_crescente que analise uma lista de inteiros e retorne True se todos os elementos estiverem estritamente em ordem crescente, e  False  caso contrário. A  verificação deve parar (usando break ou return) no momento em que a condição for quebrada.
-"""
-
-"""
-6. Identificador do Último Índice (Função + Programa Principal) Desenvolva uma função chamada buscar_ultima_ocorrencia que receba uma lista e um número alvo, retornando o índice da última vez que o alvo apareceu (ou -1 se não existir). •Programa   Principal:  Crie   um   laço  while  que   permita   ao   usuário   inserir números em uma lista até que ele digite uma palavra como "fim". Depois, peça o número alvo, chame a função e exiba uma mensagem informando a posição encontrada ou se o alvo não existe.
-"""
-
-"""
-7. Diferença Simétrica - XOR de Listas (Apenas Função)  Escreva uma função diferenca_simetrica que receba duas listas sem elementos repetidos internamente. A 
-f unção deve retornar uma nova lista contendo apenas os elementos que estão 
-presentes em uma das listas, mas não em ambas.
-"""
-
-"""
-8.   Rotação   Circular   -   Shift   (Função   +   Programa   Principal)  Crie   uma   função rotacionar_lista que receba uma lista e um número inteiro $k$, deslocando todos os elementos $k$ posições para a direita (os últimos voltam para o início). •Programa Principal:  Peça ao usuário para fornecer uma lista de números separados por espaço (ele pode digitar tudo na mesma linha ou usar um laço para preencher). Peça também o valor de deslocamento $k$. Chame a função e exiba a lista rotacionada na tela.
-"""
-
-"""
-9. Frequência de Elementos em Paralelo (Apenas Função) Desenvolva uma função contar_frequencias  que receba uma lista qualquer. A função deve retornar duas novas listas: a primeira contendo apenas os itens únicos (sem repetição) e a segunda contendo a quantidade de vezes que cada item apareceu, posicionada exatamente no mesmo índice correspondente da primeira lista.
-"""
-
-"""
-10.   Soma   Cumulativa   -   Prefixo   (Apenas   Função)  Escreva   uma   função soma_cumulativa  que receba uma lista de números. A função deve retornar uma nova lista do mesmo tamanho, onde o valor em cada posição $i$ seja equivalente à soma de todos os elementos da lista original do índice 0 até o índice $i$.
-"""
-
-"""
-11. Sublistas de Soma Específica (Função + Programa Principal) Crie uma função encontrar_sublistas que receba uma lista de inteiros positivos e um número alvo. A função deve iterar sobre a lista para imprimir todas as sequências contínuas de números cuja soma seja exatamente igual ao alvo. •Programa Principal: Simule um sistema de caixa registradora. O usuário deve digitar o valor de várias transações ao longo do dia, encerrando com 0. Depois, ele  digita  um valor   de  auditoria  (o  alvo). O  programa  deve  exibir   quais sequências de transações bateram com aquele valor.
-"""
-
-"""
-12. Busca Binária Iterativa (Apenas Função) Desenvolva uma função busca_binaria que receba uma lista previamente ordenada e um valor alvo. Utilizando um laço while, implemente a lógica clássica de divisão pela metade para encontrar o alvo. Retorne o índice onde o valor foi encontrado ou -1 se ele não estiver na lista.
-"""
-
-"""
-13. Soma de Elementos Recursiva (Função + Programa Principal)  Escreva uma função recursiva soma_recursiva que receba uma lista de números e retorne a soma utilizando apenas chamadas a si mesma (sem for ou while).
-•Programa   Principal:  Desenvolva   um   fluxo   que   cadastre   o   salário   de   5 funcionários em uma lista, invoque a função recursiva e imprima a folha de pagamento total da empresa.
-"""
-
-"""
-14.   Inversão   de   Lista   Recursiva   (Apenas   Função)  Crie   uma   função   recursiva inverter_recursivo  que receba uma lista e retorne uma nova lista com todos os elementos na ordem inversa. A lógica deve focar em desmembrar a lista atual e realocar as extremidades através do empilhamento recursivo.
-"""
-
-"""
-15. Conversão Decimal para Binário Recursiva (Função + Programa Principal) Desenvolva uma função recursiva  decimal_para_binario  que receba um número inteiro   positivo   na   base   decimal   e   retorne   uma  string  correspondente   à   sua representação na base binária, aplicando as divisões sucessivas por 2.•Programa Principal:  Crie um menu em  loop infinito  (while True) onde o usuário digitaum número para conversão. Se ele digitar um número negativo, o programa deve exibir uma mensagem de encerramento e quebrar o laço (break).
-"""
-
-"""
-16. Multiplicação Russa Recursiva (Apenas Função)  A técnica de "Multiplicação Russa" encontra o produto de dois números $A$ e $B$ dividindo $A$ pela metade (divisão inteira) e multiplicando $B$ por 2 repetidas vezes. Os valores de $B$ só entram na soma final quando o  $A$ correspondente for  ímpar. Crie a função recursiva multiplicacao_russa que aplique esse princípio.
-"""
-
-"""
-17. O Caminho do Robô - Grid 2D (Função + Programa Principal) Imagine um robô no canto superior esquerdo de um grid $M \times N$ (ex: posição 0,0) que precisa chegar ao canto inferior direito (M-1, N-1). Ele só pode andar para a direita ou para baixo. Crie uma função recursiva contar_caminhos que receba $M$ e $N$ e retorne a quantidade de caminhos possíveis.•Programa   Principal:  Solicite   ao   usuário   que   informe   as   dimensões   do tabuleiro (quantidade de linhas e colunas), chame a função e exiba algo como: "Para um grid 3x3, o robô tem X caminhos possíveis".
-"""
-
-"""
-18. Fusão de Listas Ordenadas (Apenas Função) Escreva uma função mesclar_listas que receba duas listas de inteiros já ordenadas crescentemente. A função deve utilizar lógica estruturada em laços de repetição (comparando os cabeçalhos das listas a cada iteração) para retornar uma terceira lista contendo todos os elementos, garantindo que o resultado final também esteja perfeitamente ordenado.
-"""
-
-"""
-19. Achatar Listas Aninhadas (Apenas Função) Desenvolva uma função recursiva achatar_lista  que receba uma lista contendo diversos níveis de profundidade e retorne uma única lista unidimensional com todos os valores. Exemplo: [1, [2, [3, 4]], 5] se transforma em [1, 2, 3, 4, 5].Dica: Utilize o comando if type(elemento) is list: para que sua lógica consiga distinguir se o item iterado é um número comum ou uma nova sublista.
-"""
-
-"""
-20. Gerador de Permutações (Função + Programa Principal)  Crie uma função recursiva gerar_permutacoes que receba uma lista com $N$ elementos únicos (ex: [1, 2, 3]). A função não deve retornar nada, mas sim utilizar a recursividade para imprimir diretamente na tela todas as combinações possíveis.•Programa Principal: Peça ao usuário para digitar uma palavra de 3 ou 4 letras distintas. Converta essa palavra em uma lista de caracteres (ex: ['a', 'b', 'c']), passe para a função e veja o programa gerar todos os anagramas possíveis na tela.
 """

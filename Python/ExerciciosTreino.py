@@ -1,59 +1,48 @@
 # ============================================================
-#       TREINO PARA PROVA 2 - ALGORITMOS PYTHON (prova dia 25)
+#       TREINO PARA PROVA 2 - ALGORITMOS PYTHON (PROVA SÁBADO, DIA 28, DE MANHÃ)
 # ============================================================
+# SITUAÇÃO (dia 25): A, B, C e a revisão do professor (L) já foram feitas. O ponto fraco é
+# RECURSÃO: o que a IA escreveu (L11 a L20) NÃO conta como estudado. Só conta o que você
+# escreve do zero, à mão. Plano de 2 dias (26 e 27), 1h30 por dia.
+#
 # ÍNDICE
-#   A.  Estilo P1 (feitos)             L.  REVISÃO OBRIGATÓRIA DO PROFESSOR (20 exercícios)  <- PRIORIDADE
-#   P1. Prova 1 (feita)                S.  Simulados
-#   B.  Listas (feitos)                R.  Recursividade (aquecimento)
-#   C.  Funções do professor           D.  Funções extras      O. Opcionais
+#   PLANO POR DIA (logo abaixo)        S. Simulados (dia 27)
+#   R. Recursão: R1 a R12              T. Recursão extra (8 exercícios novos)
+#   L. Revisão do professor (feita)    A, P1, B, C, D, O: material já feito / reserva
 #
-# TEMPO: 1 hora por dia = ~45 a 50 min de exercícios + ~10 min para conferir e corrigir.
-# As estimativas "[~X min]" já contam tentar sozinho, rodar, testar e corrigir.
-# No papel, conte ~1,5x esse tempo.
+# ------------------------------------------------------------
+# DIA 26 (qui) - RECURSÃO (a base de tudo) ......................... ~85 min
+#   1) 10 min: TESTE DE MESA no papel de soma_recursiva([2, 4, 6]) (L13): desenhe as chamadas
+#      empilhando (soma_recursiva([2,4,6]) -> [4,6] -> [6] -> [] ) e depois resolvendo de baixo para cima.
+#   2) Cubra o código da IA e escreva DO ZERO, no papel, nesta ordem (~8 a 10 min cada):
+#        L13 (soma_recursiva) -> L14 (inverter_recursivo) -> R3 (potencia) -> R5 (contar_letra)
+#        -> R6 (existe_na_lista) -> R1 (contagem_regressiva) -> T1 (contar_pares)
+#   3) Travou além de 10 min? Escreva "# REFAZER", olhe só o MOLDE e tente de novo. Não empaque.
+#   4) 10 min finais: digite no computador e teste o que escreveu no papel.
 #
-# PLANO (dia 17 ao dia 24) - PROVA DIA 25
-#   Dia 17 (ter) -> reler as 4 correções da parte C (10 min: Prof. 3, 6, 15, 17 agora usam return)
-#                   + L1, L3, L5, L10 ................................ ~45 min
-#   Dia 18 (qua) -> L2, L4, L7 ....................................... ~50 min
-#   Dia 19 (qui) -> L6, L8 ........................................... ~40 min
-#   Dia 20 (sex) -> refazer R4 e R12 sem consultar (18) + L13, L14, L9  ~55 min
-#   Dia 21 (sáb) -> L15, L16 ......................................... ~40 min
-#                   (sobrou tempo? comece o L17)
-#   Dia 22 (dom) -> L12, L18 ......................................... ~50 min
-#   Dia 23 (seg) -> SIMULADO 1 (S1-Q1, Q2, Q4) no papel .............. 60 min
-#   Dia 24 (ter) -> corrigir o simulado (15) + S1-Q3 (10) + refazer erros (25)
-#                   + 5 min na seção 7 do Python_Resumo.py ........... 55 min
-#   Dia 25 (qua) -> PROVA (nada de conteúdo novo)
+# DIA 27 (sex, véspera) - SIMULADO + CORREÇÃO ....................... ~90 min
+#   1) SIMULADO 1 no papel, SEM consultar, cronometrado: S1-Q1, S1-Q2, S1-Q4 (55 a 60 min)
+#   2) Corrija rodando no computador (15 min) e anote cada erro
+#   3) Refaça só o que errou, e o que ficou "# REFAZER" ontem (10 min)
+#   4) Se sobrar tempo: leia as seções 5, 6 e 7 do Python_Resumo.py (10 min)
+#   Durma cedo. Nada de conteúdo novo.
 #
-# OS 4 DIFÍCEIS DA REVISÃO (L17, L19, L11, L20, nesta ordem): só entram se sobrar tempo
-# (fim de semana com mais horas). Se não couberem, entregue sem eles e confira com o
-# professor se aceita entrega parcial. A prova vale mais que esses 4.
+# DIA 28 (sáb) - PROVA. Leia a prova inteira antes. Comece pelo que você domina.
 #
-# QUANDO TERMINAR A REVISÃO (ou se sobrar tempo em algum dia), faça do treino nesta ordem:
-#   1) Simulado 1 (dia 23)           4) Prof. 19 e Prof. 20 (parte C)
-#   2) R1, R2, R3 e R5 a R8          5) D1, D2, D3
-#   3) Prof. 4 (fatorial)            6) Simulado 2 (seção S) e depois a parte O
-# Nunca troque o Simulado 1 por exercício novo.
-# ATRASOU? Corte: L20 -> L11 -> L19 -> L17 -> L12 -> L9. Não corte L1 a L8, L13 a L16, L18 e o Simulado 1.
+# SOBROU TEMPO? Nesta ordem: R7, R8, L15 (do zero), S1-Q3, T2 a T8, L16, L12 (entender), R2, R9 a R12.
+# NÃO ESTUDE: L11, L17, L19, L20 (fora do nível da prova; no máximo leia e entenda).
 #
-# COMO ESTUDAR (todo dia)
-#   1. 5 min: releia só o trecho do Python_Resumo.py do tema do dia.
-#   2. Tente SEM olhar nada por 15 min. Passou de 2x o tempo estimado? Marque "# REFAZER",
-#      peça ajuda (ou veja a dica) e siga em frente. Não empaque num exercício.
-#   3. Escreva a solução embaixo do enunciado e TESTE rodando de verdade
-#      (comente com """ ao terminar, como nos exercícios já feitos).
-#   4. Nas funções: a função só calcula e RETORNA; quem lê (input) e imprime é o programa
-#      principal. A lista do professor quase sempre diz "retorne": use return, não print.
-#   5. Teste sempre os casos de borda: lista vazia, 1 elemento, valor que não existe.
-#   6. Erros para vigiar: esquecer int()/float() no input, esquecer o break na sentinela,
-#      dividir por zero, = no lugar de ==, index()/remove() sem testar "in",
-#      print no lugar de return, usar lista global dentro da função,
-#      recursão sem caso base ou sem diminuir o argumento.
+# MOLDE DE RECURSÃO (escreva no topo da folha na prova)
+#   1) CASO BASE: o caso mais simples (n == 0, lista == [], texto == "") -> return direto
+#   2) MINHA PARTE: o que ESTA chamada faz com n, lista[0] ou texto[0]?
+#   3) DELEGO O RESTO: chame a própria função com algo MENOR (n - 1 | lista[1:] | texto[1:])
+#      e combine com + (ou com um if/else).
+#   Caso base com o tipo certo: 0 para número, [] para lista, "" para texto.
+#   Resultado de lista: use [lista[0]] com colchetes ao somar listas.
 #
-# QUANDO TRAVAR (Python_Resumo.py)
-#   sentinela, for/range, while ... seção 2   | strings ........ seção 3
-#   listas e métodos ............... seção 4   | funções ........ seção 5
-#   recursão ....................... seção 6   | erros comuns ... seção 7
+# ERROS PARA VIGIAR NA PROVA: print no lugar de return | esquecer o caso base | chamada recursiva
+# sem diminuir o argumento | esquecer int()/float() no input | f-string sem o "f" antes das aspas |
+# nome da função diferente do enunciado | index()/remove() sem testar "in" | divisão por zero.
 # ============================================================
 
 
@@ -489,11 +478,10 @@ while True:
 """
 
 
-
 # ============================================================
 #       P1. PROVA 1 (já feita - só refaça se errou algo)
 # ============================================================
-# No PAPEL, sem consultar, 1 hora. Os enunciados estão no seu ExerciciosFac.py (seção C). Acertou 3 ou 4: P1 resolvida, não volte mais nela. Errou alguma: refaça só essa no dia 17.
+# No PAPEL, sem consultar, 1 hora. Os enunciados estão no seu ExerciciosFac.py (seção C). Acertou 3 ou 4: P1 resolvida, não volte mais nela. Errou alguma: refaça só essa se sobrar tempo.
 
 #   - Q1: sentinela + filtro (múltiplos de 3): soma, média, maior e menor. Leia inteiros até digitar 0. No final: soma, média, maior e menor dos múltiplos de 3.
 """
@@ -967,436 +955,309 @@ contendo os elementos de ambas, sem duplicatas.
 
 
 # ============================================================
-#       L. REVISÃO OBRIGATÓRIA DO PROFESSOR (entregar até o dia da prova)
+#   TREINO FINAL - PROVA SÁBADO (DIA 28)
+#   Só o que fazer em cada dia. Escreva no PAPEL, do zero, sem consultar.
 # ============================================================
-# "Apenas Função" = só a função. "Função + Programa Principal" = função + código que lê e imprime.
-# Os tempos "[~X min]" são estimativas. Os números (L1..L20) seguem a lista do professor.
-# Regra de ouro: a função RETORNA; quem imprime é o programa principal.
-# Caso de borda em todos: lista vazia e 1 elemento.
-# Dica: se for trabalho entregue, escreva o seu código; use as dicas só para destravar.
-
-# ================= DIA 17 =================
-"""
-L1) [~8 min] (Apenas Função) calcular_produto(lista): recebe uma lista de inteiros e retorna a
-multiplicação de todos os elementos. Se a lista estiver vazia, retorna 0.
-Dica: acumulador começa em 1 (não em 0!). Teste a lista vazia ANTES do laço.
-Teste: [2, 3, 4] -> 24 | [] -> 0
-"""
-
-"""
-L3) [~5 min] (Apenas Função) filtrar_positivos(lista): retorna uma NOVA lista só com os valores
-maiores que zero (zero não entra), mantendo a ordem original.
-Teste: [3, -1, 0, 7, -5] -> [3, 7]
-"""
-
-"""
-L5) [~10 min] (Apenas Função) esta_ordenada_crescente(lista): retorna True se todos os elementos
-estiverem ESTRITAMENTE em ordem crescente (iguais não valem) e False caso contrário.
-Pare (return) assim que a condição for quebrada.
-Dica: compare lista[i] com lista[i + 1] (range até len(lista) - 1); no 1º que NÃO for menor,
-return False; o return True fica DEPOIS do laço.
-Teste: [1, 3, 5] -> True | [1, 3, 3] -> False | [] e [7] -> True
-"""
-
-"""
-L10) [~10 min] (Apenas Função) soma_cumulativa(lista): retorna uma lista do mesmo tamanho em que
-cada posição i guarda a soma dos elementos de 0 até i.
-Dica: um acumulador que soma cada elemento e é dado append a cada volta.
-Teste: [1, 2, 3, 4] -> [1, 3, 6, 10]
-"""
-
-# ================= DIA 18 =================
-"""
-L2) [~18 min] (Função + Programa Principal) intercalar_listas(a, b): recebe duas listas e retorna
-uma terceira com os elementos intercalados um a um.
-Programa principal: lê 4 números para a primeira lista e 4 para a segunda, chama a função e
-imprime o resultado.
-Dica: for i in range(len(a)): append a[i] e depois b[i].
-Teste: [1, 2, 3, 4] e [10, 20, 30, 40] -> [1, 10, 2, 20, 3, 30, 4, 40]
-"""
-
-"""
-L4) [~20 min] (Função + Programa Principal) media_ponderada(notas, pesos): retorna a média
-ponderada = soma(nota * peso) / soma(pesos).
-Programa principal: um laço que pergunta quantas avaliações cadastrar; lê a nota e o peso de
-cada uma, guarda nas listas, chama a função e mostra a média final formatada (2 casas).
-Dica: percorra por índice (nota[i] combina com peso[i], como nas listas paralelas do B10).
-Formatar: print(f"Média final: {media:.2f}")
-Teste: notas [8, 6], pesos [2, 3] -> (16 + 18) / 5 = 6.80
-"""
-
-"""
-L7) [~12 min] (Apenas Função) diferenca_simetrica(a, b): as duas listas não têm repetidos
-internamente. Retorna uma nova lista com os elementos que estão em UMA das listas, mas não nas duas.
-Dica: percorra a e pegue o que NÃO está em b; depois percorra b e pegue o que NÃO está em a.
-Teste: [1, 2, 3] e [2, 3, 4] -> [1, 4]
-"""
-
-# ================= DIA 19 =================
-"""
-L6) [~20 min] (Função + Programa Principal) buscar_ultima_ocorrencia(lista, alvo): retorna o
-índice da ÚLTIMA vez que o alvo apareceu, ou -1 se não existir.
-Programa principal: while True lendo números até o usuário digitar "fim"; depois pede o alvo,
-chama a função e informa a posição encontrada ou que o alvo não existe.
-Dica (função): percorra de trás para frente (range(len(lista) - 1, -1, -1)) e retorne no 1º que bater.
-Dica (principal): leia com texto = input(); compare com "fim" ANTES de converter com int().
-Teste: [4, 9, 4, 7] e alvo 4 -> 2 | alvo 5 -> -1
-"""
-
-"""
-L8) [~18 min] (Função + Programa Principal) rotacionar_lista(lista, k): desloca todos os elementos
-k posições para a direita (os últimos voltam para o início) e retorna a lista rotacionada.
-Programa principal: lê os números numa linha só (separados por espaço) e o valor de k, chama a
-função e mostra o resultado.
-Dica (função): fatiamento: os últimos k elementos vêm primeiro, depois o resto.
-Cuidado com k = 0 e com k maior que o tamanho da lista (use k % len(lista)); lista vazia: devolva ela mesma.
-Dica (principal): for x in input().split(): lista.append(int(x))
-Teste: [1, 2, 3, 4, 5] com k = 2 -> [4, 5, 1, 2, 3]
-"""
-
-# ================= DIA 20 (antes: refazer R4 e R12 na parte R, sem consultar) =================
-"""
-L13) [~8 min] (Função + Programa Principal) soma_recursiva(lista): retorna a soma dos elementos
-usando apenas chamadas a si mesma (sem for nem while).
-Programa principal: cadastra o salário de 5 funcionários em uma lista, chama a função e imprime
-a folha de pagamento total.
-Dica: é o R4 (soma_lista). Caso base: lista vazia -> 0.
-"""
-
-"""
-L14) [~10 min] (Apenas Função) inverter_recursivo(lista): retorna uma NOVA lista com os elementos
-na ordem inversa, usando recursão.
-Dica: caso base: lista vazia -> []. Inverta o resto (lista[1:]) e coloque lista[0] no final
-(lembre: soma de listas usa [lista[0]], com colchetes).
-Teste: [1, 2, 3] -> [3, 2, 1]
-"""
-
-"""
-L9) [~20 min] (Apenas Função) contar_frequencias(lista): retorna DUAS listas: a primeira com os
-itens únicos (sem repetição) e a segunda com quantas vezes cada item apareceu, na mesma posição
-da primeira.
-Dica: percorra a lista; se o item ainda não está em "unicos", dê append nele e, na lista de
-contagens, append de lista.count(item). return unicos, contagens
-Teste: [3, 5, 3, 3, 5, 8] -> ([3, 5, 8], [3, 2, 1])
-"""
-
-# ================= DIA 21 =================
-"""
-L15) [~18 min] (Função + Programa Principal) decimal_para_binario(n): função RECURSIVA que recebe
-um inteiro positivo e retorna uma STRING com o binário, usando divisões sucessivas por 2.
-Programa principal: while True; o usuário digita um número para converter; se digitar um número
-negativo, mostra mensagem de encerramento e dá break.
-Dica: o último dígito do binário é n % 2 e o resto é o binário de n // 2.
-Caso base: n < 2 -> devolve str(n). Teste de mesa com n = 6 -> "110" (e n = 0 -> "0").
-"""
-
-"""
-L16) [~20 min] (Apenas Função) multiplicacao_russa(a, b): função RECURSIVA. Divide A pela metade
-(divisão inteira) e multiplica B por 2 repetidamente; o valor de B só entra na soma final quando
-o A correspondente for ímpar.
-Dica: caso base: a == 0 -> 0. Se a for ímpar: b + multiplicacao_russa(a // 2, b * 2);
-se for par: só multiplicacao_russa(a // 2, b * 2).
-Teste de mesa: multiplicacao_russa(13, 5) -> 65
-"""
-
-# ================= DIA 22 =================
-"""
-L12) [~25 min] (Apenas Função) busca_binaria(lista, alvo): lista previamente ORDENADA. Usando while,
-divida pela metade para achar o alvo. Retorna o índice ou -1 se não estiver na lista.
-Dica: inicio = 0, fim = len(lista) - 1; while inicio <= fim: meio = (inicio + fim) // 2;
-se lista[meio] == alvo retorne meio; se alvo for maior, inicio = meio + 1; senão fim = meio - 1.
-Teste de mesa no papel com [1, 3, 5, 7, 9, 11] e alvo 7, depois alvo 4.
-"""
-
-"""
-L18) [~25 min] (Apenas Função) mesclar_listas(a, b): recebe duas listas já ordenadas
-crescentemente e retorna uma terceira com todos os elementos, também ordenada, usando laços
-(comparando as "cabeças" das listas a cada volta). Sem sort().
-Dica: dois índices (i em a, j em b); while i < len(a) and j < len(b): coloque o menor e avance
-só o índice dele. Depois do laço, o que sobrou de uma das listas é adicionado ao final.
-Teste: [1, 4, 6] e [2, 3, 9] -> [1, 2, 3, 4, 6, 9]
-"""
-
-# ================= OS 4 DIFÍCEIS (só se sobrar tempo; nesta ordem) =================
-"""
-L17) [~25 min] (Função + Programa Principal) contar_caminhos(m, n): função RECURSIVA. Um robô está
-no canto superior esquerdo de um grid M x N e quer chegar ao inferior direito, andando só para
-a direita ou para baixo. Retorna a quantidade de caminhos.
-Programa principal: pede as dimensões (linhas e colunas), chama a função e mostra algo como:
-"Para um grid 3x3, o robô tem X caminhos possíveis."
-Dica: caso base: se só há 1 linha ou 1 coluna, existe 1 caminho. Senão, some os caminhos de quem
-"desce" (m - 1, n) com os de quem "vai à direita" (m, n - 1). É a mesma lógica do Fibonacci (R9).
-Teste: 3x3 -> 6
-"""
-
-"""
-L19) [~25 min] (Apenas Função) achatar_lista(lista): função RECURSIVA que recebe uma lista com
-vários níveis de profundidade e retorna uma lista única com todos os valores.
-Exemplo: [1, [2, [3, 4]], 5] -> [1, 2, 3, 4, 5]
-Dica: percorra os itens; se type(item) is list, junte com achatar_lista(item); senão, append.
-"""
-
-"""
-L11) [~30 min] (Função + Programa Principal) encontrar_sublistas(lista, alvo): lista de inteiros
-positivos. Imprime todas as sequências contínuas cuja soma seja exatamente o alvo.
-Programa principal: caixa registradora; o usuário digita o valor de várias transações até 0;
-depois digita o valor de auditoria (o alvo); o programa mostra as sequências que batem.
-Dica: dois laços: o de fora escolhe onde começa (i); o de dentro soma lista[j] a partir de i;
-se a soma == alvo, imprima lista[i:j + 1]; se passar do alvo, dê break (todos são positivos).
-Teste: [1, 2, 3, 4, 5] e alvo 9 -> [2, 3, 4] e [4, 5]
-"""
-
-"""
-L20) [~40 min] (Função + Programa Principal) gerar_permutacoes(lista): função RECURSIVA que recebe
-uma lista de N elementos únicos e IMPRIME todas as permutações (não retorna nada).
-Programa principal: pede uma palavra de 3 ou 4 letras distintas, converte em lista de caracteres
-(list(palavra)), passa à função e mostra todos os anagramas.
-Dica: gerar_permutacoes(restantes, atual=[]). Caso base: restantes vazia -> imprime atual.
-Senão: para cada elemento, adicione-o a atual, chame com os restantes (sem ele) e desfaça.
-Faça o teste de mesa com ['a', 'b'] antes de tentar com 3 letras.
-"""
+#
+# MOLDE DE RECURSÃO (copie no topo da folha):
+#   1) CASO BASE: o caso mais simples (n == 0 | lista == [] | texto == "") -> return direto
+#   2) MINHA PARTE: o que esta chamada faz com n, lista[0] ou texto[0]?
+#   3) DELEGO O RESTO: chame a própria função com algo MENOR (n - 1 | lista[1:] | texto[1:])
+#      e combine com + (ou if/else). Sempre passe TODOS os parâmetros.
+#
+# Travou mais de 10 min? Escreva "# REFAZER" e passe para o próximo. Não empaque.
 
 
 # ============================================================
-#       S. SIMULADOS (no PAPEL, sem consultar nada)
+#   DIA 26 (HOJE) - RECURSÃO  (~85 min)
 # ============================================================
 
-# ---------- SIMULADO 1 (DIA 23) - 60 min: faça Q1, Q2 e Q4 ----------
-# A Q3 fica para o dia 24 junto com a correção. Estourou o tempo? Anote quanto passou e siga.
+# ---- 0) TESTE DE MESA (10 min, no papel) ----
+# Desenhe as chamadas de soma_recursiva([2, 4, 6]) empilhando e depois resolvendo de baixo para cima:
+#   soma_recursiva([2, 4, 6]) -> 2 + soma_recursiva([4, 6])
+#                             -> 4 + soma_recursiva([6])
+#                             -> 6 + soma_recursiva([])  -> 0
+# Depois resolva de baixo para cima: 6 + 0 = 6; 4 + 6 = 10; 2 + 10 = 12.
+
 """
-S1-Q1) [~25 min] Leia inteiros até digitar 0, guardando-os em uma lista.
+1) SOMA DE 1 ATÉ N
+Crie a função soma_ate(n). Ela recebe um número n e devolve 1 + 2 + ... + n.
+Exemplo: soma_ate(4) devolve 10, porque 4 + 3 + 2 + 1 = 10.
+  - Caso base (n == 0): devolve 0.
+  - Senão: devolve n + soma_ate(n - 1).
+"""
+"""
+def soma_ate(n):
+    if n == 0:
+        return 0
+    else:
+        return n + soma_ate(n - 1)
+print(soma_ate(4))
+"""
+
+"""
+2) SOMA DE UMA LISTA
+Crie a função soma_recursiva(lista). Ela recebe uma lista e devolve a soma de todos os números.
+Exemplo: soma_recursiva([2, 4, 6]) devolve 12.
+Regras: sem for e sem while; a função chama ela mesma.
+  - Caso base (lista vazia): devolve 0.
+  - Senão: devolve o primeiro número (lista[0]) + a soma do resto (lista[1:]).
+Programa principal: leia o salário de 5 funcionários numa lista, chame a função e mostre o total.
+"""
+"""
+def soma_recursiva(lista):
+    if lista == []:
+        return 0
+    else:
+        return lista[0] + soma_recursiva(lista[1:])
+lista = []
+contador = 0
+while True:
+    if contador > 4:
+        break
+    else:
+        contador += 1
+        lista.append(int(input("Digite o salario dos funcionarios: ")))
+print("Folha de pagamento total:", soma_recursiva(lista))
+"""
+
+"""
+3) TAMANHO DE UMA LISTA (sem usar len)
+Crie a função tamanho_lista(lista). Ela devolve quantos elementos a lista tem.
+Exemplo: tamanho_lista([5, 8, 9]) devolve 3.
+  - Caso base (lista vazia): devolve 0.
+  - Senão: devolve 1 + tamanho_lista(lista[1:]).
+"""
+"""
+def tamanho_lista(lista):
+    if lista == []:
+        return 0
+    else:
+        return 1 + tamanho_lista(lista[1:])
+print(tamanho_lista([5, 8, 9]))
+"""
+
+"""
+4) CONTAR UMA LETRA
+Crie a função contar_letra(texto, letra). Ela devolve quantas vezes a letra aparece no texto.
+Exemplo: contar_letra("banana", "a") devolve 3.
+  - Caso base (texto vazio, ""): devolve 0.
+  - Senão: olhe texto[0]. Se for igual à letra, é 1 + contar_letra(texto[1:], letra).
+    Se for diferente, é só contar_letra(texto[1:], letra).
+"""
+"""
+def contar_letra(texto, letra):
+    if texto == "":
+        return 0
+    else:
+        if texto[0] == letra:
+            return 1 + contar_letra(texto[1:], letra)
+        else:
+            return contar_letra(texto[1:], letra)
+print(contar_letra("banana", "a"))
+"""
+
+"""
+5) EXISTE NA LISTA?
+Crie a função existe_na_lista(lista, alvo). Ela devolve True se o alvo estiver na lista e False se não.
+Exemplo: existe_na_lista([10, 20, 30], 20) devolve True; com alvo 5 devolve False.
+  - Caso base (lista vazia): devolve False.
+  - Senão: se lista[0] for igual ao alvo, devolve True.
+    Senão, devolve existe_na_lista(lista[1:], alvo).
+"""
+"""
+def existe_na_lista(lista, alvo):
+    if lista == []:
+        return False
+    else:
+        if lista[0] == alvo:
+            return True
+        else:
+            return existe_na_lista(lista[1:], alvo)
+print(existe_na_lista([10, 20, 30], 20))
+"""
+
+"""
+6) INVERTER UMA LISTA
+Crie a função inverter_recursivo(lista). Ela recebe uma lista e devolve uma lista nova, de trás para frente.
+Exemplo: inverter_recursivo([1, 2, 3]) devolve [3, 2, 1].
+  - Caso base (lista vazia): devolve [] (lista vazia).
+  - Senão: devolve (o inverso do resto, lista[1:]) + [lista[0]]  <- com colchetes em volta.
+"""
+"""
+def inverter_recursivo(lista):
+    if lista == []:
+        return []
+    else:
+        return inverter_recursivo(lista[1:]) + [lista[0]]
+lista = [1, 2, 3]
+print(inverter_recursivo(lista))
+"""
+
+"""
+7) CONTAGEM REGRESSIVA
+Crie a função contagem_regressiva(numero). Ela IMPRIME (não devolve) os números até 0 e depois "Fim!".
+Exemplo: contagem_regressiva(3) imprime, um por linha: 3, 2, 1, 0, Fim!
+  - Caso base (numero == 0): imprime 0 e depois "Fim!".
+  - Senão: imprime o numero e chama contagem_regressiva(numero - 1).
+"""
+"""
+def contagem_regressiva(numero):
+    if numero == 0:
+        print(numero)
+        print("Fim!")
+    else:
+        print(numero)
+        contagem_regressiva(numero - 1)
+print(contagem_regressiva(3))
+"""
+
+
+# ---- 8) Últimos 10 min: digite tudo no computador, rode e confira os exemplos. ----
+
+# SÓ SE SOBRAR TEMPO HOJE (são exercícios da lista de recursão do professor):
+"""
+EXTRA A) eh_palindromo(palavra) recursiva: se a primeira letra for igual à última, continue verificando
+o miolo (palavra[1:-1]). Caso base: palavra com 0 ou 1 letra (len(palavra) <= 1) -> True.
+Se a primeira for diferente da última -> False. Teste: eh_palindromo("radar") -> True
+"""
+"""
+def eh_palindromo(palavra):
+    if len(palavra) <= 1:
+        return True
+    elif palavra[0] == palavra[-1]:
+        return eh_palindromo(palavra[1:-1])
+    else:
+        return False
+print(eh_palindromo("radar"))
+"""
+
+"""
+EXTRA B) imprimir_invertido(lista) recursiva: imprime os elementos de trás para frente, um por linha.
+Caso base: lista vazia (não faz nada). A chamada recursiva (lista[1:]) vem ANTES do print de lista[0].
+Teste: imprimir_invertido([1, 2, 3]) imprime 3, 2, 1
+"""
+"""
+def imprimir_invertido(lista):
+    if lista == []:
+        return []
+    else:
+        return imprimir_invertido(lista[1:]) + [lista[0]]
+print(imprimir_invertido([1, 2, 3]))
+"""
+
+# ============================================================
+#   DIA 27 (SEXTA, VÉSPERA) - SIMULADO + CORREÇÃO  (~95 min)
+# ============================================================
+# 1) Faça as 3 questões abaixo no PAPEL, sem consultar, cronometrado (55 a 60 min).
+# 2) Digite e corrija rodando (15 min). Anote cada erro.
+# 3) Refaça no papel só o que errou e os "# REFAZER" de quinta (10 min).
+# 4) 5 min: corrija o arquivo da lista de revisão que será entregue (veja abaixo).
+# 5) Se sobrar tempo: releia as seções 5, 6 e 7 do Python_Resumo.py (10 min).
+# Depois durma cedo. Nada de conteúdo novo.
+#
+# CORREÇÕES DA LISTA DE REVISÃO (para entregar):
+#   - L6, L13 e L17: coloque o "f" antes das aspas nos prints que têm {resultado}, {total} etc.
+#     (senão imprime as chaves literalmente). Exemplo: print(f"Posição {resultado}")
+#   - L2: renomeie interlacar_listas para intercalar_listas (nome pedido no enunciado).
+
+"""
+SIMULADO Q1) [~25 min] Leia inteiros até digitar 0, guardando-os em uma lista.
 Crie a função soma_multiplos_de_3(lista) que retorna a soma dos múltiplos de 3.
 No programa principal mostre a lista, essa soma, o maior e o menor valor da lista.
 Se a lista estiver vazia, mostre "Nenhum número informado".
 """
+"""
+li = []
+def soma_multiplos_de_3(li):
+    soma = 0
+    if li == []:
+        print("Nenhum numero informado")
+        return 0
+    for numero in li:
+        if numero % 3 == 0:
+            soma += numero
+    return soma
+while True:
+    n = int(input("Digite numeros inteiros (0 para sair): "))
+    if n == 0:
+        break
+    li.append(n)
+print("Soma:", soma_multiplos_de_3(li), "Maior:", max(li), "Menor:", min(li))
+"""
 
 """
-S1-Q2) [~20 min] Menu de uma sorveteria: 1 Casquinha (R$ 6.00) | 2 Milkshake (R$ 14.00) | 3 Sundae (R$ 11.50).
+SIMULADO Q2) [~20 min] Menu de uma sorveteria: 1 Casquinha (R$ 6.00) | 2 Milkshake (R$ 14.00) | 3 Sundae (R$ 11.50).
 Crie a função calcula_troco(preco, pago) que retorna o troco, ou None se o valor for insuficiente.
 Use match para definir o preço (case _ = "Opção inválida"). Mostre "Saldo Insuficiente"
 quando a função retornar None.
 """
+"""
+def calcula_troco(preco, pago):
+    if pago < preco:
+        return
+    else:
+        troco = pago - preco
+        return troco
+opção = int(
+    input(
+        "Menu de uma sorveteria: 1 Casquinha (R$ 6.00) | 2 Milkshake (R$ 14.00) | 3 Sundae (R$ 11.50) Digite sua escolha: "
+    )
+)
+pago = int(input("Digite o valor pago: "))
+
+match opção:
+    case 1:
+        if calcula_troco(6.00, pago) == None:
+            print("Saldo insuficiente para Casquinha")
+        else:
+            print("Troco:", calcula_troco())
+    case 2:
+        if calcula_troco(14.00, pago) == None:
+            print("Saldo insuficiente para Milkshake")
+        else:
+            print("Troco:", calcula_troco())
+    case 3:
+        if calcula_troco(11.50, pago) == None:
+            print("Saldo insuficiente para Sundae")
+        else:
+            print("Troco:", calcula_troco())
+    case _:
+        print("Opção inválida")
+"""
 
 """
-S1-Q3) [~10 min] (dia 24) Leia uma frase. Crie a função conta_caracteres(frase) que retorna DOIS valores:
-quantidade de espaços e quantidade de letras 'O' (maiúsculas). Mostre os dois no programa principal.
-(Dica: return a, b  e  x, y = funcao(...))
-"""
-
-"""
-S1-Q4) [~10 min] Crie a função RECURSIVA soma_pares(lista) que retorna a soma dos números pares
+SIMULADO Q3) [~10 min] Crie a função RECURSIVA soma_pares(lista) que retorna a soma dos números pares
 da lista (lista vazia retorna 0).
-Chamada: soma_pares([1, 2, 3, 4])  ->  6
+Teste: soma_pares([1, 2, 3, 4]) -> 6
+"""
+"""
+def soma_pares(li):
+    if li == []:
+        return 0
+    else:
+        if li[0] % 2 == 0:
+            return li[0] + soma_pares(li[1:])
+        else:
+            return soma_pares(li[1:])
+li = [1, 2, 3, 4]
+print(soma_pares(li))
 """
 
-# ---------- SIMULADO 2 (EXTRA - só se terminar tudo antes) - ~55 min: Q1, Q3 e Q4 ----------
-"""
-S2-Q1) [~20 min] Leia idades até digitarem 99 (guarde em uma lista). Crie a função
-conta_faixas(lista) que retorna quantos têm menos de 21 e quantos têm mais de 50.
-Mostre a média das idades e esses dois totais (lista vazia: não calcule a média).
-"""
-
-"""
-S2-Q2) [~20 min] Caixa eletrônico com saldo inicial 1000.0 e menu: 1 saldo | 2 depósito | 3 saque | 4 sair.
-Crie a função sacar(saldo, valor) que retorna o novo saldo, ou o mesmo saldo se não houver
-saldo suficiente (o programa principal avisa "Saldo Insuficiente" comparando os valores).
-"""
-
-"""
-S2-Q3) [~25 min] Lista de nomes com menu: 1 incluir | 2 alterar (mesma posição) | 3 excluir | 4 imprimir | 5 sair.
-Crie a função existe(lista, nome) que retorna True/False e use-a antes de alterar ou excluir.
-"""
-
-"""
-S2-Q4) [~10 min] Crie a função RECURSIVA contar_maiores(lista, limite) que retorna quantos
-elementos da lista são maiores que o limite (lista vazia retorna 0).
-Chamada: contar_maiores([5, 12, 8, 20], 10)  ->  2
-"""
-
+# ============================================================
+#   DIA 28 (PROVA) - ESTRATÉGIA (leia 5 min antes de entrar)
+# ============================================================
+#   1) Leia a prova inteira. Comece pela questão que você mais domina.
+#   2) Função: confira o NOME exato do enunciado, return (não print) e o que acontece com lista vazia.
+#   3) Recursão: escreva o molde (caso base / minha parte / delego o resto) e só depois o código.
+#   4) Travou numa questão? Escreva pelo menos a assinatura e o caso base (pode dar nota parcial) e siga.
+#   5) Sobrou tempo? Faça um teste de mesa rápido de cada função com um exemplo pequeno.
 
 
 # ============================================================
-#       R. RECURSIVIDADE
+#   SÓ SE SOBRAR TEMPO NO DIA 27
 # ============================================================
-# MOLDE (vale para todos):
-#   1) CASO BASE: qual é o caso mais simples? (0, lista vazia "[]", texto vazio "")
-#      -> if com return direto.
-#   2) MINHA PARTE: o que esta chamada faz? (somar n, olhar lista[0], olhar texto[0])
-#   3) DELEGO O RESTO: chame a própria função com algo MENOR
-#      (n - 1 | lista[1:] | texto[1:]) e sempre com TODOS os parâmetros.
-# Caso base compara com o tipo certo: 0 para número, [] para lista, "" para texto.
-# "(Rec. N)" = nº do exercício na lista de RECURSÃO do professor (não confundir com "Prof. N" da
-# lista de funções). Refaça sem consultar a solução antiga. R4 e R12 são aquecimento do dia 20.
-
 """
-R1) (Rec. 2) Crie contagem_regressiva(numero) que imprime o número e chama a si mesma
-com o anterior, até chegar a zero. No zero, imprima 0 e depois "Fim!".
-Chamada: contagem_regressiva(3)  ->  3 2 1 0 Fim!  (um por linha)
-"""
-
-"""
-R2) (Rec. 3) Crie multiplicar(a, b) que retorna a * b usando apenas soma (+).
-Chamada: multiplicar(4, 3)  ->  12  (4 + 4 + 4)
-"""
-
-"""
-R3) (Rec. 4) Crie potencia(base, expoente) recursiva.
-Caso base: qualquer número elevado a 0 é 1.
-Chamada: potencia(2, 4)  ->  16
-"""
-
-"""
-R4) (Rec. 5) Crie soma_lista(lista) recursiva que retorna a soma dos elementos.
-Use lista[0] e lista[1:].
-Chamada: soma_lista([2, 4, 6, 8])  ->  20
-"""
-
-"""
-R5) (Rec. 7) Crie contar_letra(texto, letra) recursiva que retorna quantas vezes a letra
-aparece no texto.
-Chamada: contar_letra("banana", "a")  ->  3
-"""
-
-"""
-R6) (Rec. 8) Crie existe_na_lista(lista, alvo) recursiva que retorna True se o alvo
-estiver na lista e False se não estiver.
-Chamada: existe_na_lista([10, 20, 30], 20)  ->  True
-"""
-
-"""
-R7) (Rec. 9) Crie eh_palindromo(palavra) recursiva: se a primeira letra for igual à última,
-continue verificando o miolo (palavra[1:-1]). Retorna True ou False.
-Chamada: eh_palindromo("radar")  ->  True
-"""
-
-"""
-R8) (Rec. 10) Crie imprimir_invertido(lista) recursiva que imprime os elementos de trás
-para frente, um por linha. A chamada recursiva vem ANTES do print.
-Chamada: imprimir_invertido([1, 2, 3])  ->  3, 2, 1
-"""
-
-"""
-R9) Fibonacci: crie fibonacci(n) recursiva que retorna o n-ésimo termo da sequência
-0, 1, 1, 2, 3, 5, 8, ...  Casos base: fibonacci(0) = 0 e fibonacci(1) = 1.
-Caso geral: fibonacci(n) = fibonacci(n - 1) + fibonacci(n - 2).
-Chamada: fibonacci(6)  ->  8
-"""
-
-"""
-R10) Soma dos dígitos: crie soma_digitos(n) recursiva que retorna a soma dos dígitos de n.
-Dica: n % 10 é o último dígito e n // 10 é o número sem o último dígito.
-Chamada: soma_digitos(1234)  ->  10
-"""
-
-"""
-R11) Maior da lista: crie maior_lista(lista) recursiva que retorna o maior elemento
-(a lista nunca vem vazia). Caso base: lista com 1 elemento.
-Dica: compare lista[0] com o maior do restante.
-Chamada: maior_lista([3, 9, 2])  ->  9
-"""
-
-"""
-R12) Inverter texto: crie inverter_texto(texto) recursiva que retorna o texto invertido.
-Dica: inverta o restante (texto[1:]) e coloque texto[0] no final.
-Chamada: inverter_texto("abc")  ->  "cba"
-"""
-
-
-
-# ============================================================
-#       D. FUNÇÕES EXTRAS (o que a lista do professor não cobre)
-# ============================================================
-
-"""
-D1) Crie a função maior_valor(lista) que retorna o maior elemento SEM usar max().
-(Comece com maior = lista[0] e percorra com for.) Teste com uma lista lida do teclado.
-"""
-
-"""
-D2) Crie a função menor_maior(lista) que retorna DOIS valores: o menor e o maior elemento
-da lista (sem usar min() e max(): percorra com for). No programa principal, leia 6 números
-numa lista, faça  menor, maior = menor_maior(lista)  e mostre os dois.
-(Dica: return menor, maior)
-"""
-
-"""
-D3) Crie a função conta_pares_impares(lista) que retorna DOIS valores: quantos números
-pares e quantos ímpares existem na lista. Leia 8 números numa lista e mostre os dois
-totais no programa principal.
-(Dica: pares, impares = conta_pares_impares(lista))
-"""
-
-
-# ============================================================
-#       O. OPCIONAIS (só se sobrar tempo, nesta ordem)
-# ============================================================
-# Rápidos (2 a 5 min cada): Prof. 11, 12, 13, 14. Médios: C5, C9, Prof. 7, D6. Difícil: Prof. 8.
-# Prof. 10 (dicionário): só faça se o professor confirmar que cai na P2.
-
-"""
-A18) Leia uma nota entre 0 e 10 repetindo até ser válida ("Entrada inválida" e pede de novo).
-Faça isso para 3 notas e depois mostre a média.
-"""
-
-"""
-Prof. 11) Área do Círculo
-Escreva uma função chamada area_circulo que recebe o raio de um círculo e retorna a
-área. Use a fórmula: area = pi * raio ** 2  (use import math e math.pi).
-"""
-
-"""
-Prof. 12) Potência
-Crie uma função chamada potencia que recebe dois números, a base e o expoente, e
-retorna o resultado da base elevada ao expoente.
-"""
-
-"""
-Prof. 13) Comprimento da String
-Elabore uma função chamada comprimento_string que recebe uma string e retorna o
-comprimento dela (sem usar len(): conte percorrendo com for).
-"""
-
-"""
-Prof. 14) Raiz Quadrada
-Crie uma função chamada raiz_quadrada que recebe um número e retorna sua raiz
-quadrada. Utilize a função math.sqrt().
-"""
-
-"""
-C5) Crie a função media(n1, n2, n3) que retorna a média e a função situacao(media)
-que retorna "Aprovado", "Recuperação" ou "Reprovado". Leia 3 notas e mostre a média e a
-situação chamando as duas funções.
-"""
-
-"""
-C9) Crie a função calcula_desconto(valor) com as regras:
-compras >= 500: 20% | de 200 a 499.99: 10% | abaixo de 200: nenhum.
-A função retorna o valor final. Leia valores até digitarem 0 e mostre o valor final de cada um.
-"""
-
-"""
-Prof. 7) Fibonacci
-Crie uma função chamada fibonacci que recebe um número inteiro n e retorna uma lista
-com os n primeiros números da sequência de Fibonacci.
-"""
-
-"""
-Prof. 8) Ordenação Personalizada
-Escreva uma função chamada ordenar_lista que recebe uma lista de números e retorna a
-lista ordenada em ordem crescente sem usar funções de ordenação prontas
-(como sort() ou sorted()).
-"""
-
-"""
-D6) Mini agenda com funções: crie incluir(agenda, nome), excluir(agenda, nome) e
-consultar(agenda, nome) (esta retorna True/False). O programa principal tem o menu
-(while + match) e só chama as funções. Opções: 1 incluir | 2 excluir | 3 consultar |
-4 imprimir | 5 sair.
-"""
-
-"""
-Prof. 10) Contagem de Palavras (DICIONÁRIO - só se cair na P2)
-Crie uma função chamada conta_palavras que recebe uma string e retorna um dicionário
-com a contagem de cada palavra que aparece na string. Considere palavras separadas
-por espaços.
+EXTRA C) decimal_para_binario(n) recursiva: retorna uma STRING com o binário de n.
+Caso base: n < 2 -> str(n). Senão: binário de n // 2 + str(n % 2). Teste: 6 -> "110"
 """
