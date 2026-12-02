@@ -1,15 +1,11 @@
 import { View, Text, StyleSheet, Button } from "react-native";
-import { StackParamList } from "../../App";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import type { StackParamList } from "../../App";
+import type { NativeStackNavigationProp } from "@react-navigation/native-stack";
 import { useNavigation } from "@react-navigation/native";
-import { useRoute, RouteProp } from "@react-navigation/native";
+import { useRoute } from "@react-navigation/native";
+import type { RouteProp } from "@react-navigation/native";
 
-type RouteUserParams = {
-  user: {
-    name: string;
-  };
-};
-type UserRouteProps = RouteProp<RouteUserParams, "user">;
+type UserRouteProps = RouteProp<StackParamList, "profile">;
 
 export function Profile() {
   const navigation = useNavigation<NativeStackNavigationProp<StackParamList>>();
@@ -17,7 +13,7 @@ export function Profile() {
 
   return (
     <View style={styles.container}>
-      <Text>Página Perfil!</Text>
+      <Text>Página de perfil.</Text>
       <Text>{route.params.name}</Text>
 
       <Button title="Voltar" onPress={() => navigation.goBack()} />

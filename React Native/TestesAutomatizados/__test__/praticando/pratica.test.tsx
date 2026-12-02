@@ -1,34 +1,36 @@
-import { render, fireEvent } from "@testing-library/react-native";
+import { render, screen, userEvent } from "@testing-library/react-native";
 import { Pratica } from "../../src/praticando/pratica";
 
-describe("Welcome Component tests", () => {
-  it("deve exibir uma mensagem de boas-vindas ao pressionar o botão de login", async () => {
+describe("Componente de prática", () => {
+  it("deve exibir uma mensagem de boas-vindas após o login", async () => {
+    // Arrange
     const handleGetUserMock = jest.fn();
-    const { getByPlaceholderText, getByText } = await render(
-      <Pratica handleGetUser={handleGetUserMock} />,
+    const user = userEvent.setup();
+    await render(<Pratica handleGetUser={handleGetUserMock} />);
+
+    // Act
+    await user.type(
+      screen.getByPlaceholderText("Digite seu nome..."),
+      "Matheus",
     );
+    await user.press(screen.getByRole("button", { name: "Login" }));
 
-    const input = getByPlaceholderText("Digite seu nome...");
-    fireEvent.changeText(input, "Matheus");
-
-    const button = getByText(/Login/i); // /Login/i dessa forma deixa de ser case sensitive
-    fireEvent.press(button);
-
-    expect(getByText("Bem vindo Matheus")).toBeTruthy();
-    expect(handleGetUserMock).toHaveBeenCalled();
+    // Assert
+    expect(screen.getByText("Bem-vindo, Matheus")).toBeTruthy();
+    expect(handleGetUserMock).toHaveBeenCalledTimes(1);
   });
 
-  it("não deve exibir mensagem de boas-vindas quando o campo de entrada estiver vazio e o botão de login for pressionado", async () => {
+  it("não deve exibir uma mensagem quando o campo estiver vazio", async () => {
+    // Arrange
     const handleGetUserMock = jest.fn();
-    const { getByText, queryByText } = await render(
-      <Pratica handleGetUser={handleGetUserMock} />,
-    );
+    const user = userEvent.setup();
+    await render(<Pratica handleGetUser={handleGetUserMock} />);
 
-    const loginButton = getByText(/login/i);
-    fireEvent.press(loginButton);
+    // Act
+    await user.press(screen.getByRole("button", { name: "Login" }));
 
-    const message = queryByText(/Bem vindo/);
-    expect(message).toBeNull();
+    // Assert
+    expect(screen.queryByText(/Bem-vindo/)).toBeNull();
     expect(handleGetUserMock).not.toHaveBeenCalled();
   });
 });

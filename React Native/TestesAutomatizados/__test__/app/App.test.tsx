@@ -1,22 +1,27 @@
-import { render, waitFor } from "@testing-library/react-native";
+import { render, screen } from "@testing-library/react-native";
+import AxiosMockAdapter from "axios-mock-adapter";
 import App from "../../App";
-import { NavigationContainer } from "@react-navigation/native";
+import api from "../../src/services/api";
+
+const mock = new AxiosMockAdapter(api);
 
 beforeEach(() => {
-  //Limpa os mocks em cada teste
-  jest.clearAllMocks();
-  jest.resetAllMocks();
+  mock.onGet("/next-api/?api=game&id=15").reply(200, {
+    title: "Jogo inicial",
+    image_url: "https://sujeitoprogramador.com/next-api/inicial.png",
+  });
 });
 
-// ========== Teste de renderização do component APP ==========
-describe("App component", () => {
-  it("should check render app component", async () => {
-    await waitFor(() => {
-      render(
-        <NavigationContainer>
-          <App />
-        </NavigationContainer>,
-      );
-    });
+afterEach(() => {
+  mock.reset();
+});
+
+describe("Aplicativo", () => {
+  it("deve renderizar a tela inicial", async () => {
+    // Arrange e Act
+    await render(<App />);
+
+    // Assert
+    expect(await screen.findByText("App Contador")).toBeTruthy();
   });
 });

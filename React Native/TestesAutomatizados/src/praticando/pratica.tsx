@@ -10,7 +10,7 @@ export function Pratica({ handleGetUser }: { handleGetUser: () => void }) {
       setUser("");
       return;
     }
-    let message = "Bem vindo " + input;
+    const message = `Bem-vindo, ${input}`;
     setUser(message);
     handleGetUser();
   }

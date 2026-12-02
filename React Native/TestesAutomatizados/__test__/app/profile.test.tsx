@@ -1,32 +1,32 @@
-import { render, fireEvent, waitFor } from "@testing-library/react-native";
-import { useNavigation } from "@react-navigation/native";
-import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { StackParamList } from "../../App";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import { Profile } from "../../src/profile";
+
+const { mockGoBack } = require("../../jestSetupFile") as {
+  mockGoBack: jest.Mock;
+};
 
 beforeEach(() => {
   jest.clearAllMocks();
 });
 
-describe("Profile Component tests", () => {
-  // ========== Teste GoBack navigation ==========
-  it("deve navegar para home quando clicar no button de voltar", async () => {
-    const { getByText } = await render(<Profile />);
+describe("Perfil", () => {
+  it("deve voltar para a tela anterior ao pressionar o botão", async () => {
+    // Arrange
+    await render(<Profile />);
 
-    fireEvent.press(getByText("Voltar"));
+    // Act
+    await fireEvent.press(screen.getByRole("button", { name: "Voltar" }));
 
-    const { goBack } =
-      useNavigation<NativeStackNavigationProp<StackParamList>>();
-
-    await waitFor(() => {
-      expect(goBack).toHaveBeenCalledTimes(1);
-    });
+    // Assert
+    expect(mockGoBack).toHaveBeenCalledTimes(1);
   });
 
-  // ========== Teste dos textos inclusive o recebido por useRoute ==========
-  it("deve renderizar os textos", async () => {
-    const { getByText } = await render(<Profile />);
-    expect(getByText("Página Perfil!")).toBeTruthy();
-    expect(getByText("Maurício Lacerda")).toBeTruthy();
+  it("deve renderizar o título e o nome recebido pela rota", async () => {
+    // Arrange e Act
+    await render(<Profile />);
+
+    // Assert
+    expect(screen.getByText("Página de perfil.")).toBeTruthy();
+    expect(screen.getByText("Maurício Lacerda")).toBeTruthy();
   });
 });

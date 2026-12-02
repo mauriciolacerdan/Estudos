@@ -1,8 +1,8 @@
-import axios from 'axios'
+import axios from "axios";
 
-// https://sujeitoprogramador.com/   next-api/?api=game&id=15
+// API usada nos exemplos de requisição HTTP.
 const api = axios.create({
-  baseURL: "https://sujeitoprogramador.com"
-})
+  baseURL: "https://sujeitoprogramador.com",
+});
 
 export default api;

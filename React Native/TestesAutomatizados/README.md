@@ -16,15 +16,33 @@ Na prática, comece pelos testes de unidade da lógica e pelos fluxos principais
 
 ```
 .
-├── App.tsx                  # Tela de estudo (contador, título, mensagem com timer, login)
+├── App.tsx                  # Navegação entre as telas
+├── assets/                  # Recursos estáticos
 ├── src/
-│   └── __tests__/
-│       └── App.test.tsx     # Testes do App, agrupados por funcionalidade
+│   ├── home/
+│   │   └── index.tsx        # Tela inicial e exemplos de interface
+│   ├── praticando/
+│   │   └── pratica.tsx      # Exemplo de formulário e boas-vindas
+│   ├── profile/
+│   │   └── index.tsx        # Tela de perfil
+│   └── services/
+│       └── api.ts           # Cliente HTTP
+├── __test__/
+│   ├── app/
+│   │   ├── App.test.tsx
+│   │   ├── home.test.tsx
+│   │   └── profile.test.tsx
+│   └── praticando/
+│       └── pratica.test.tsx
+├── app.json                 # Configuração do Expo
+├── index.ts                 # Ponto de entrada
+├── jestSetupFile.js         # Mocks compartilhados de navegação
 ├── package.json             # Dependências e configuração do Jest
+├── tsconfig.json            # Configuração do TypeScript
 └── README.md
 ```
 
-Os testes podem ficar em uma pasta `__tests__` central ou dentro da pasta de cada tela.
+Os testes ficam em `__test__`, organizados por tela e funcionalidade.
 
 ## Como rodar
 
@@ -90,18 +108,21 @@ Configuração adicional no `package.json`: define o preset, quais arquivos `.ts
 
 ### ReactNavigation
 
-Precisa adicionar o setupFiles no package.json e criar e configurar o JestSetupFile.js e configurar o 
+O `setupFiles` do Jest aponta para `jestSetupFile.js`, que configura os mocks de navegação usados pelos testes.
 
 ## O que está coberto nos testes
 
 | Grupo               | Conceito praticado                                             |
 | ------------------- | -------------------------------------------------------------- |
 | Matchers básicos    | `toBe`, `toBeGreaterThan`, `toBeLessThan`                      |
-| App                 | Renderização e `getByText`                                     |
+| Aplicativo          | Renderização da tela inicial com `screen`                      |
 | Contador            | `fireEvent.press`, `getByTestId`                               |
 | Título              | Props e verificação de estilo (`toMatchObject`)                |
 | Mensagem            | Timers falsos (`useFakeTimers`, `advanceTimersByTime`) e `act` |
 | Formulário de login | `changeText`, `getByPlaceholderText`, `queryByText`            |
+| API                 | Sucesso e falha de requisições HTTP                            |
+| Prática             | Entrada de texto e mensagem de boas-vindas                     |
+| Perfil e navegação  | Conteúdo da tela e retorno/navegação                           |
 
 ## Referências
 
