@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View, Text, StyleSheet, TextInput, Button } from "react-native";
 
-export function Welcome({ handleGetUser }: { handleGetUser: () => void }) {
+export function Pratica({ handleGetUser }: { handleGetUser: () => void }) {
   const [input, setInput] = useState("");
   const [user, setUser] = useState("");
 

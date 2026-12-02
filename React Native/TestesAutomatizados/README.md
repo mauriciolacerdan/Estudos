@@ -4,6 +4,14 @@ App de estudos para praticar testes automatizados com Jest e Testing Library.
 
 > Um teste automatizado garante que uma ação importante do app está sendo executada corretamente.
 
+Vale escrever testes automatizados quando o custo de um erro é alto ou quando o código muda com frequência. O primeiro caso são as regras de negócio e fluxos críticos, como login, pagamento, cálculos e validações, onde uma falha causa prejuízo ou perda de confiança do usuário. O segundo são as partes do código que você altera com frequência: os testes avisam na hora se uma mudança quebrou algo que já funcionava (regressão), em vez de você descobrir manualmente.
+
+Também compensa testar funções com lógica e casos extremos (valores vazios, nulos, limites), porque são baratas de testar e fáceis de errar. Outro caso é cada bug corrigido: escreva um teste que reproduz o erro, para ele não voltar. E, antes de refatorar um código sem testes, cubra o comportamento atual para ter segurança ao mexer.
+
+Em compensação, o retorno é baixo em protótipos descartáveis, em telas puramente visuais que mudam o tempo todo e em código trivial, sem lógica, como um componente que só exibe um texto. Nesses casos o teste custa mais manutenção do que protege.
+
+Na prática, comece pelos testes de unidade da lógica e pelos fluxos principais do usuário, que são os mais baratos e os que mais protegem, e só depois amplie a cobertura onde o risco justificar.
+
 ## Estrutura do projeto
 
 ```
@@ -63,6 +71,9 @@ Configuração adicional no `package.json`: define o preset, quais arquivos `.ts
 ```json
 "jest": {
   "preset": "jest-expo",
+  "setupFiles":[ //Serve para os testes de ReactNavigation.
+      "<rootDir>/JestSetupFile.js"
+    ],
   "transformIgnorePatterns": [
     "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|@sentry/react-native|native-base|react-native-svg)"
   ],
@@ -76,6 +87,10 @@ Configuração adicional no `package.json`: define o preset, quais arquivos `.ts
   ]
 }
 ```
+
+### ReactNavigation
+
+Precisa adicionar o setupFiles no package.json e criar e configurar o JestSetupFile.js e configurar o 
 
 ## O que está coberto nos testes
 

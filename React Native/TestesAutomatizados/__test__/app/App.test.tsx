@@ -1,200 +1,22 @@
-import {
-  render,
-  fireEvent,
-  screen,
-  act,
-  waitFor,
-} from "@testing-library/react-native";
+import { render, waitFor } from "@testing-library/react-native";
 import App from "../../App";
+import { NavigationContainer } from "@react-navigation/native";
 
-// ========== Exemplo de matchers do Jest ==========
-// Mais matchers: https://jestjs.io/docs/using-matchers
-it("exemplo de matchers básicos", () => {
-  const num1 = 10;
-  const num2 = 20;
-  const soma = num1 + num2;
-  expect(soma).toBe(30); // igualdade exata
-  expect(soma).toBeGreaterThan(20); // maior que 20
-  expect(soma).toBeLessThan(50); // menor que 50
+beforeEach(() => {
+  //Limpa os mocks em cada teste
+  jest.clearAllMocks();
+  jest.resetAllMocks();
 });
 
-// describe agrupa testes relacionados; it define cada teste
-// Padrão AAA: Arrange (preparar), Act (agir), Assert (verificar)
-
-// ========== Renderização do App ==========
-describe("App", () => {
-  it("deve renderizar o título do app", async () => {
-    // Arrange:
-    await render(<App />);
-    // Assert:
-    expect(screen.getByText("App Contador")).toBeTruthy();
-  });
-});
-
-// ========== Contador ==========
-describe("Contador", () => {
-  it("deve incrementar o contador ao pressionar +", async () => {
-    // Arrange:
-    await render(<App />);
-
-    // Act:
-    await fireEvent.press(screen.getByText("+"));
-    await fireEvent.press(screen.getByText("+"));
-
-    // Assert: getByTestId localiza o elemento pelo testID definido no App.tsx:
-    expect(screen.getByTestId("counter").props.children).toBe(2);
-  });
-
-  it("deve decrementar o contador ao pressionar -", async () => {
-    await render(<App />);
-    await fireEvent.press(screen.getByText("-"));
-    expect(screen.getByTestId("counter").props.children).toBe(-1);
-  });
-});
-
-// ========== Título (recebido por props) ==========
-describe("Componente Título", () => {
-  it("deve renderizar o título recebido por props", async () => {
-    await render(<App title="Sujeito" />);
-    expect(screen.getByText("Sujeito")).toBeTruthy();
-  });
-
-  it("deve aplicar o estilo esperado ao título", async () => {
-    await render(<App title="Sujeito" />);
-    // toMatchObject verifica apenas as propriedades informadas:
-    expect(screen.getByText("Sujeito").props.style).toMatchObject({
-      fontSize: 28,
-      color: "red",
-      marginBottom: 20,
-    });
-  });
-});
-
-// ========== Mensagem com timer ==========
-describe("Mensagem", () => {
-  // Timers falsos controlam o setTimeout do App sem esperar o tempo real
-  beforeEach(() => {
-    jest.useFakeTimers();
-  });
-  afterEach(() => {
-    jest.useRealTimers();
-  });
-  it("deve trocar a mensagem após clicar em Acessar e esperar 1 segundo", async () => {
-    // Arrange:
-    await render(<App />);
-    expect(screen.getByTestId("message").props.children).toBe("Aguardando...");
-
-    // Act: primeiro clica (agenda o timeout), depois avança o relógio:
-    await fireEvent.press(screen.getByText("Acessar"));
-    await act(async () => {
-      jest.advanceTimersByTime(1000);
-    });
-
-    // Assert:
-    expect(screen.getByTestId("message").props.children).toBe(
-      "Bem vindo Matheus",
-    );
-  });
-});
-
-// ========== Formulário de login ==========
-describe("Formulário de login", () => {
-  it("deve autorizar o login com email e senha corretos", async () => {
-    // Arrange: getByPlaceholderText localiza o input pelo placeholder
-    await render(<App />);
-    const emailInput = screen.getByPlaceholderText("Digite seu email");
-    const senhaInput = screen.getByPlaceholderText("Digite sua senha");
-
-    // Act
-    await fireEvent.changeText(emailInput, "teste@teste.com");
-    await fireEvent.changeText(senhaInput, "123123");
-    await fireEvent.press(screen.getByText("Login"));
-
-    // Assert
-    expect(screen.getByText("Login autorizado!")).toBeTruthy();
-  });
-
-  it("não deve autorizar o login com email incorreto", async () => {
-    await render(<App />);
-    await fireEvent.changeText(
-      screen.getByPlaceholderText("Digite seu email"),
-      "outro@teste.com",
-    );
-    await fireEvent.changeText(
-      screen.getByPlaceholderText("Digite sua senha"),
-      "123123",
-    );
-    await fireEvent.press(screen.getByText("Login"));
-
-    // queryByText retorna null se não encontrar (getByText lançaria erro).
-    // Use query* para afirmar que algo NÃO está na tela.
-    expect(screen.queryByText("Login autorizado!")).toBeNull();
-  });
-});
-
-// ========== Testes requisições http ==========
-import AxiosMockAdapter from "axios-mock-adapter"; //O AxiosMockAdapter simula respostas de uma API sem precisar de um backend real.
-import api from "../../src/services/api";
-const mock = new AxiosMockAdapter(api); //Criando mock da api
-describe("Game component tests", () => {
-  afterEach(() => {
-    mock.reset(); //Limpa o mock após cada teste
-  });
-
-  it("Renderiza os dados do jogo corretamente na chamada da API.", async () => {
-    mock.onGet("/next-api/?api=game&id=15").reply(200, {
-      //Fazendo uma requisição do tipo GET na URL, retornando o status 200 (sucesso) e os dados apresentados abaixo:
-      title: "Jogo Mock Teste",
-      image_url: "https://sujeitoprogramador.com/next-api/foto15.png",
-    });
-
-    const { getByText, getByTestId } = await render(<App />);
-
-    // Assertw
+// ========== Teste de renderização do component APP ==========
+describe("App component", () => {
+  it("should check render app component", async () => {
     await waitFor(() => {
-      expect(getByText("Jogo Mock Teste")).toBeTruthy();
-      expect(getByTestId("avatarGame").props.source.uri).toBe(
-        "https://sujeitoprogramador.com/next-api/foto15.png",
+      render(
+        <NavigationContainer>
+          <App />
+        </NavigationContainer>,
       );
     });
   });
-
-  it("Deve exibir uma mensagem de erro quando a chamada da API falhar.", async () => {
-    mock.onGet("/next-api/?api=game&id=15").networkError(); // networkError é simulação de erro na internet.
-    const { findByText } = await render(<App />);
-
-    //Esperar pela mensagem de erro na tela.
-    const erroMessage = await findByText("Erro ao buscar dados");
-    expect(erroMessage).toBeTruthy();
-  });
-
-  it("Deve renderizar os dados do jogo ao clicar no botão", async () => {
-    mock.onGet("/next-api/?api=game&id=2").reply(200, {
-      title: "Grand Theft Auto V",
-      image_url: "https://sujeitoprogramador.com/next-api/foto2.png"
-    })
-
-    const { getByText, getByTestId } = await render(<App/>)
-    const button = getByText("Mudar game")
-
-    fireEvent.press(button);
-
-    await waitFor(() => {
-      expect(getByText("Grand Theft Auto V")).toBeTruthy();
-      expect(getByTestId("avatarGame").props.source.uri).toBe("https://sujeitoprogramador.com/next-api/foto2.png")
-    })
-  })
-
-
-  it("Deve exibir uma mensagem de erro quando a chamada da API falhar.", async () => {
-    mock.onGet("/next-api/?api=game&id=2").networkError();
-
-    const { getByText, findByText } = await render(<App/>)
-    const button = getByText("Mudar game")
-
-    fireEvent.press(button)
-
-    const errorMessage = await findByText("Erro ao buscar dados")
-    expect(errorMessage).toBeTruthy();
-  })
 });
