@@ -955,29 +955,8 @@ contendo os elementos de ambas, sem duplicatas.
 
 
 # ============================================================
-#   TREINO FINAL - PROVA SÁBADO (DIA 28)
-#   Só o que fazer em cada dia. Escreva no PAPEL, do zero, sem consultar.
-# ============================================================
-#
-# MOLDE DE RECURSÃO (copie no topo da folha):
-#   1) CASO BASE: o caso mais simples (n == 0 | lista == [] | texto == "") -> return direto
-#   2) MINHA PARTE: o que esta chamada faz com n, lista[0] ou texto[0]?
-#   3) DELEGO O RESTO: chame a própria função com algo MENOR (n - 1 | lista[1:] | texto[1:])
-#      e combine com + (ou if/else). Sempre passe TODOS os parâmetros.
-#
-# Travou mais de 10 min? Escreva "# REFAZER" e passe para o próximo. Não empaque.
-
-
-# ============================================================
 #   DIA 26 (HOJE) - RECURSÃO  (~85 min)
 # ============================================================
-
-# ---- 0) TESTE DE MESA (10 min, no papel) ----
-# Desenhe as chamadas de soma_recursiva([2, 4, 6]) empilhando e depois resolvendo de baixo para cima:
-#   soma_recursiva([2, 4, 6]) -> 2 + soma_recursiva([4, 6])
-#                             -> 4 + soma_recursiva([6])
-#                             -> 6 + soma_recursiva([])  -> 0
-# Depois resolva de baixo para cima: 6 + 0 = 6; 4 + 6 = 10; 2 + 10 = 12.
 
 """
 1) SOMA DE 1 ATÉ N
@@ -1149,17 +1128,6 @@ print(imprimir_invertido([1, 2, 3]))
 # ============================================================
 #   DIA 27 (SEXTA, VÉSPERA) - SIMULADO + CORREÇÃO  (~95 min)
 # ============================================================
-# 1) Faça as 3 questões abaixo no PAPEL, sem consultar, cronometrado (55 a 60 min).
-# 2) Digite e corrija rodando (15 min). Anote cada erro.
-# 3) Refaça no papel só o que errou e os "# REFAZER" de quinta (10 min).
-# 4) 5 min: corrija o arquivo da lista de revisão que será entregue (veja abaixo).
-# 5) Se sobrar tempo: releia as seções 5, 6 e 7 do Python_Resumo.py (10 min).
-# Depois durma cedo. Nada de conteúdo novo.
-#
-# CORREÇÕES DA LISTA DE REVISÃO (para entregar):
-#   - L6, L13 e L17: coloque o "f" antes das aspas nos prints que têm {resultado}, {total} etc.
-#     (senão imprime as chaves literalmente). Exemplo: print(f"Posição {resultado}")
-#   - L2: renomeie interlacar_listas para intercalar_listas (nome pedido no enunciado).
 
 """
 SIMULADO Q1) [~25 min] Leia inteiros até digitar 0, guardando-os em uma lista.
@@ -1244,20 +1212,3 @@ li = [1, 2, 3, 4]
 print(soma_pares(li))
 """
 
-# ============================================================
-#   DIA 28 (PROVA) - ESTRATÉGIA (leia 5 min antes de entrar)
-# ============================================================
-#   1) Leia a prova inteira. Comece pela questão que você mais domina.
-#   2) Função: confira o NOME exato do enunciado, return (não print) e o que acontece com lista vazia.
-#   3) Recursão: escreva o molde (caso base / minha parte / delego o resto) e só depois o código.
-#   4) Travou numa questão? Escreva pelo menos a assinatura e o caso base (pode dar nota parcial) e siga.
-#   5) Sobrou tempo? Faça um teste de mesa rápido de cada função com um exemplo pequeno.
-
-
-# ============================================================
-#   SÓ SE SOBRAR TEMPO NO DIA 27
-# ============================================================
-"""
-EXTRA C) decimal_para_binario(n) recursiva: retorna uma STRING com o binário de n.
-Caso base: n < 2 -> str(n). Senão: binário de n // 2 + str(n % 2). Teste: 6 -> "110"
-"""
