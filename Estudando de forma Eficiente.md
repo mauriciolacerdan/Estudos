@@ -22,4 +22,4 @@
 3. **Implemente revisões espaçadas:** reveja cada tópico em intervalos crescentes (ex.: revisar um dia depois, depois uma semana, etc.). Cada revisão reforça o aprendizado e combate o esquecimento, No dia seguinte: tente lembrar os principais conceitos sem consultar.
 4. **Mantenha hábitos saudáveis:** garanta boas noites de sono (são críticas para memória) e pratique exercícios físicos regulares. Uma alimentação equilibrada e hidratação também apoiam o desempenho cognitivo.
 
-Seguindo essas etapas simples – estudar ativamente, revisar de forma espaçada, manter foco e cuidar da saúde – você terá uma rotina de estudos muito mais eficaz para a faculdade e para aprender programação. Todas essas recomendações estão fundamentadas em estudos científicos recentes.
+Seguindo essas etapas simples –- estudar ativamente, revisar de forma espaçada, manter foco e cuidar da saúde – você terá uma rotina de estudos muito mais eficaz para a faculdade e para aprender programação. Todas essas recomendações estão fundamentadas em estudos científicos recentes.
